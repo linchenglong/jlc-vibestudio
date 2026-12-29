@@ -1,0 +1,105 @@
+{
+  "project_name": "CyberCat_Badge50",
+  "brief_meta": {
+    "brief": "把这只赛博宠物猫做成 50x50mm 精细哑黑沉金钥匙扣徽章",
+    "parsed_board": {
+      "width_mm": 50.0,
+      "height_mm": 50.0,
+      "margin_mm": 2.0,
+      "corner_hole_mm": 3.2,
+      "corner_inset_mm": 4.5,
+      "pixel_pitch_mm": 0.25,
+      "gold_quantile": 0.66,
+      "silk_edge_quantile": 0.76
+    },
+    "parsed_backlight": {
+      "led_count": 0,
+      "vcc_v": 5.0,
+      "led_vf_v": 3.0,
+      "target_led_ma": 12.0,
+      "led_color": "Warm White",
+      "board_width_mm": 50.0,
+      "board_height_mm": 50.0,
+      "corner_inset_mm": 4.5
+    },
+    "free_jlc_coupon_eligible": true
+  },
+  "gerber_package": {
+    "gerber_zip": "Gerber_JLC_PCB_Art.zip",
+    "preview_png": "preview_3d_enig.png",
+    "gold_coverage_pct": 18.38,
+    "silk_coverage_pct": 11.96,
+    "board_mm": [
+      50.0,
+      50.0
+    ],
+    "free_jlc_coupon_eligible": true
+  },
+  "dfm_report": {
+    "passed": true,
+    "checks": [
+      "Layer present: Gerber_TopLayer.GTL",
+      "Layer present: Gerber_TopSolderMaskLayer.GTS",
+      "Layer present: Gerber_TopSilkscreenLayer.GTO",
+      "Layer present: Gerber_BoardOutlineLayer.GKO",
+      "Layer present: Drill_NPTH_Through.DRL",
+      "Gerber_TopLayer.GTL: aperture 0.2500mm >= 0.15mm DFM OK",
+      "Gerber_TopSolderMaskLayer.GTS: aperture 0.2500mm >= 0.15mm DFM OK",
+      "Gerber_TopSilkscreenLayer.GTO: aperture 0.2500mm >= 0.15mm DFM OK",
+      "Board size 50.0x50.0mm <= 100mm (JLC free coupon eligible)"
+    ],
+    "errors": []
+  },
+  "backlight_design": {
+    "led_count": 0,
+    "led_color": "Warm White",
+    "vcc_v": 5.0,
+    "led_vf_v": 3.0,
+    "series_resistor_ohm": 0,
+    "resistor_lcsc_basic": "",
+    "actual_led_ma": 0.0,
+    "resistor_power_mw": 0.0,
+    "total_usb_ma": 0.0,
+    "thermal_safe_0603_50mw": true,
+    "usb_500ma_safe": true,
+    "component_count": 0
+  },
+  "eprj3_export": {
+    "project_dir": "CyberCat_Badge50.eprj3",
+    "eprj3_file": "CyberCat_Badge50.eprj3/CyberCat_Badge50.eprj3",
+    "epcb2_file": "CyberCat_Badge50.eprj3/pcb/PCB1.epcb2",
+    "epcb2_bytes": 360903,
+    "total_records": 1637,
+    "gold_fill_primitives": 868,
+    "silk_fill_primitives": 609,
+    "backlight_traces": 0,
+    "bom_csv": null,
+    "cpl_csv": null
+  },
+  "lceda_cli_validation": {
+    "cli_available": true,
+    "cli_executable": "LCEDA-Pro",
+    "passed": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "records": 1637,
+    "duration_ms": 93,
+    "problems": [
+      {
+        "severity": "info",
+        "code": "REF_UNVERIFIABLE",
+        "message": "META.board=\"69a6820c0a846d2c\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+        "field": "board",
+        "value": "69a6820c0a846d2c",
+        "docIndex": 0,
+        "docUuid": "6e76c83e48c066d7",
+        "docType": "PCB",
+        "recordIndex": 1,
+        "fileLine": 2,
+        "offset": 178,
+        "type": "META",
+        "id": "META"
+      }
+    ]
+  }
+}

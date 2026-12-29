@@ -1,0 +1,105 @@
+{
+  "project_name": "MakerCard_85x54",
+  "brief_meta": {
+    "brief": "85x54mm 硬件极客沉金名片，背面加 4 颗冷白 USB-C LED 氛围灯",
+    "parsed_board": {
+      "width_mm": 85.0,
+      "height_mm": 54.0,
+      "margin_mm": 2.0,
+      "corner_hole_mm": 3.2,
+      "corner_inset_mm": 4.5,
+      "pixel_pitch_mm": 0.25,
+      "gold_quantile": 0.62,
+      "silk_edge_quantile": 0.78
+    },
+    "parsed_backlight": {
+      "led_count": 4,
+      "vcc_v": 5.0,
+      "led_vf_v": 3.0,
+      "target_led_ma": 12.0,
+      "led_color": "Cool White",
+      "board_width_mm": 85.0,
+      "board_height_mm": 54.0,
+      "corner_inset_mm": 4.5
+    },
+    "free_jlc_coupon_eligible": true
+  },
+  "gerber_package": {
+    "gerber_zip": "Gerber_JLC_PCB_Art.zip",
+    "preview_png": "preview_3d_enig.png",
+    "gold_coverage_pct": 17.68,
+    "silk_coverage_pct": 10.46,
+    "board_mm": [
+      85.0,
+      54.0
+    ],
+    "free_jlc_coupon_eligible": true
+  },
+  "dfm_report": {
+    "passed": true,
+    "checks": [
+      "Layer present: Gerber_TopLayer.GTL",
+      "Layer present: Gerber_TopSolderMaskLayer.GTS",
+      "Layer present: Gerber_TopSilkscreenLayer.GTO",
+      "Layer present: Gerber_BoardOutlineLayer.GKO",
+      "Layer present: Drill_NPTH_Through.DRL",
+      "Gerber_TopLayer.GTL: aperture 0.2500mm >= 0.15mm DFM OK",
+      "Gerber_TopSolderMaskLayer.GTS: aperture 0.2500mm >= 0.15mm DFM OK",
+      "Gerber_TopSilkscreenLayer.GTO: aperture 0.2500mm >= 0.15mm DFM OK",
+      "Board size 85.0x54.0mm <= 100mm (JLC free coupon eligible)"
+    ],
+    "errors": []
+  },
+  "backlight_design": {
+    "led_count": 4,
+    "led_color": "Cool White",
+    "vcc_v": 5.0,
+    "led_vf_v": 3.0,
+    "series_resistor_ohm": 180,
+    "resistor_lcsc_basic": "C22829",
+    "actual_led_ma": 11.11,
+    "resistor_power_mw": 22.22,
+    "total_usb_ma": 46.44,
+    "thermal_safe_0603_50mw": true,
+    "usb_500ma_safe": true,
+    "component_count": 12
+  },
+  "eprj3_export": {
+    "project_dir": "MakerCard_85x54.eprj3",
+    "eprj3_file": "MakerCard_85x54.eprj3/MakerCard_85x54.eprj3",
+    "epcb2_file": "MakerCard_85x54.eprj3/pcb/PCB1.epcb2",
+    "epcb2_bytes": 184622,
+    "total_records": 835,
+    "gold_fill_primitives": 500,
+    "silk_fill_primitives": 153,
+    "backlight_traces": 10,
+    "bom_csv": "MakerCard_85x54.eprj3/BOM_JLCPCB.csv",
+    "cpl_csv": "MakerCard_85x54.eprj3/CPL_PickAndPlace.csv"
+  },
+  "lceda_cli_validation": {
+    "cli_available": true,
+    "cli_executable": "LCEDA-Pro",
+    "passed": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "records": 835,
+    "duration_ms": 100,
+    "problems": [
+      {
+        "severity": "info",
+        "code": "REF_UNVERIFIABLE",
+        "message": "META.board=\"69a6820c0a846d2c\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+        "field": "board",
+        "value": "69a6820c0a846d2c",
+        "docIndex": 0,
+        "docUuid": "6e76c83e48c066d7",
+        "docType": "PCB",
+        "recordIndex": 1,
+        "fileLine": 2,
+        "offset": 178,
+        "type": "META",
+        "id": "META"
+      }
+    ]
+  }
+}

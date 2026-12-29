@@ -1,0 +1,13 @@
+Designator,Mid X,Mid Y,Layer,Rotation
+J1,42.50mm,4.20mm,Bottom,0.0
+R_CC1,37.00mm,9.00mm,Bottom,90.0
+R_CC2,48.00mm,9.00mm,Bottom,90.0
+C1,42.50mm,11.50mm,Bottom,0.0
+D1,15.22mm,19.00mm,Bottom,210.0
+R1,18.25mm,20.75mm,Bottom,210.0
+D2,22.25mm,39.26mm,Bottom,130.0
+R2,24.50mm,36.58mm,Bottom,130.0
+D3,62.75mm,39.26mm,Bottom,50.0
+R3,60.50mm,36.58mm,Bottom,50.0
+D4,69.78mm,19.00mm,Bottom,330.0
+R4,66.75mm,20.75mm,Bottom,330.0

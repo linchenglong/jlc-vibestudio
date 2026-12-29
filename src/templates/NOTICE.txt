@@ -1,0 +1,1 @@
+Minimal .epcb2 / .eprj3 layer preamble derived from easyeda-eprj3-skill (MIT License), upgraded for strict JLCEDA Pro v4.1.148 format validation compliance (0 errors).

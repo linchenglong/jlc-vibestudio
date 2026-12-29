@@ -44,11 +44,11 @@ def separate_art_layers(img_path: str, spec: BoardSpec) -> Tuple[np.ndarray, np.
     gray_img = ImageOps.autocontrast(im.convert("L"), cutoff=1)
     gray = np.asarray(gray_img, dtype=np.float32) / 255.0
 
-    # 1) Gold ENIG highlights via adaptive local contrast + global quantile
+    # 1) Gold ENIG highlights via adaptive local contrast + global quantile (strict floor avoids exposing dark skies!)
     blur = np.asarray(gray_img.filter(ImageFilter.GaussianBlur(radius=3)), dtype=np.float32) / 255.0
     score = 0.72 * gray + 0.28 * np.clip(gray - blur + 0.5, 0.0, 1.0)
-    gold_thresh = float(np.quantile(score, spec.gold_quantile))
-    gold_mask = score >= gold_thresh
+    gold_thresh = max(float(np.quantile(score, spec.gold_quantile)), 0.48)
+    gold_mask = (score > gold_thresh) & (gray >= 0.35)
 
     # 2) Silkscreen crisp line art via Sobel gradient magnitude + extreme highlights
     gx = np.abs(np.diff(gray, axis=1, prepend=gray[:, :1]))
@@ -207,7 +207,7 @@ def render_3d_enig_preview(
     board_img = Image.new("RGB", (bw, bh), (18, 22, 26))
     inner_px_x = int(round(spec.margin_mm / spec.width_mm * bw))
     inner_px_y = int(round(spec.margin_mm / spec.height_mm * bh))
-    art_img = Image.fromarray(rgb, mode="RGB").resize(
+    art_img = Image.fromarray(rgb).resize(
         (bw - 2 * inner_px_x, bh - 2 * inner_px_y), Image.Resampling.NEAREST
     )
     board_img.paste(art_img, (inner_px_x, inner_px_y))

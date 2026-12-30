@@ -49,6 +49,28 @@ class TestJlcVibeStudio(unittest.TestCase):
         self.assertEqual(bl.led_count, 4)
         self.assertEqual(bl.led_color, "Cool White")
         self.assertTrue(meta["free_jlc_coupon_eligible"])
+        self.assertEqual(meta["warnings"], [])
+
+    def test_brief_revision_and_safety_clamping(self) -> None:
+        # Oversize & excessive LED count must be safely clamped with explicit warnings
+        board, bl, meta = parse_natural_language_brief("260x180mm 巨幅沉金艺术画，加 24 颗暖白 USB-C LED")
+        self.assertEqual(board.width_mm, 200.0)
+        self.assertEqual(board.height_mm, 180.0)
+        self.assertEqual(bl.led_count, 16)
+        self.assertFalse(meta["free_jlc_coupon_eligible"])
+        self.assertGreaterEqual(len(meta["warnings"]), 3)
+
+        # Explicit opt-out disables backlight even if "台灯" / "背光" appears
+        board2, bl2, meta2 = parse_natural_language_brief("90x90mm 沉金台灯板，不要背光")
+        self.assertEqual(board2.width_mm, 90.0)
+        self.assertEqual(bl2.led_count, 0)
+        self.assertTrue(meta2["free_jlc_coupon_eligible"])
+
+        # Undersize clamp
+        board3, _, meta3 = parse_natural_language_brief("10x12mm 迷你吊坠")
+        self.assertEqual(board3.width_mm, 25.0)
+        self.assertEqual(board3.height_mm, 25.0)
+        self.assertEqual(len(meta3["warnings"]), 2)
 
     def test_full_end_to_end_pipeline_and_strict_lceda_validation(self) -> None:
         with tempfile.TemporaryDirectory() as td:

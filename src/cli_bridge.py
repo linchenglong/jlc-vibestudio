@@ -113,22 +113,47 @@ def parse_natural_language_brief(brief: str) -> Tuple[BoardSpec, BacklightSpec, 
     spec = BoardSpec()
     led_count = 0
     led_color = "Warm White"
+    warnings: List[str] = []
 
     # Extract explicit WxH in mm (e.g. "90x90mm", "85×54 mm", "50*50mm")
     m_size = re.search(r"(\d+(?:\.\d+)?)\s*[xX×*]\s*(\d+(?:\.\d+)?)\s*(?:mm|毫米)?", brief)
     if m_size:
-        spec.width_mm = max(25.0, min(200.0, float(m_size.group(1))))
-        spec.height_mm = max(25.0, min(200.0, float(m_size.group(2))))
+        raw_w = float(m_size.group(1))
+        raw_h = float(m_size.group(2))
+        spec.width_mm = max(25.0, min(200.0, raw_w))
+        spec.height_mm = max(25.0, min(200.0, raw_h))
+        if spec.width_mm != raw_w:
+            warnings.append(f"width_mm clamped from {raw_w:g} to {spec.width_mm:g} (allowed 25..200mm)")
+        if spec.height_mm != raw_h:
+            warnings.append(f"height_mm clamped from {raw_h:g} to {spec.height_mm:g} (allowed 25..200mm)")
     elif any(k in brief for k in ("名片", "卡片", "NFC", "card")):
         spec.width_mm, spec.height_mm = 85.0, 54.0
     elif any(k in brief for k in ("钥匙扣", "挂件", "徽章", "keychain", "badge")):
         spec.width_mm, spec.height_mm = 50.0, 50.0
         spec.pixel_pitch_mm = 0.20
 
+    # Respect explicit opt-out phrases before inferring default backlight LEDs
+    no_backlight = bool(
+        re.search(
+            r"(?:不要|无|无需|去掉|取消|不加|不含)\s*(?:USB[- ]?C\s*)?(?:背光|LED|灯珠)|无源|no\s+(?:led|leds|backlight)|without\s+(?:led|leds|backlight)",
+            brief,
+            re.IGNORECASE,
+        )
+    )
+
     # Extract LED backlight count (e.g. "6颗LED", "4 LEDs", "背光")
-    m_led = re.search(r"(\d+)\s*(?:颗|个|枚)?\s*(?:暖白|冷白|蓝光|红光)?\s*(?:USB[- ]?C)?\s*(?:LED|灯珠|背光)", brief, re.IGNORECASE)
-    if m_led:
-        led_count = max(0, min(16, int(m_led.group(1))))
+    m_led = re.search(
+        r"(\d+)\s*(?:颗|个|枚)?\s*(?:暖白|冷白|蓝光|红光|琥珀(?:金)?|warm\s*white|cool\s*white|amber)?\s*(?:USB[- ]?C)?\s*(?:LEDs?|灯珠|背光)",
+        brief,
+        re.IGNORECASE,
+    )
+    if no_backlight:
+        led_count = 0
+    elif m_led:
+        raw_leds = int(m_led.group(1))
+        led_count = max(0, min(16, raw_leds))
+        if led_count != raw_leds:
+            warnings.append(f"led_count clamped from {raw_leds} to {led_count} (USB-C 5V safe limit 0..16)")
     elif any(k in brief.lower() for k in ("背光", "发光", "台灯", "backlight", "usb-c", "led")):
         led_count = 6
 
@@ -142,6 +167,12 @@ def parse_natural_language_brief(brief: str) -> Tuple[BoardSpec, BacklightSpec, 
         spec.gold_quantile = 0.66
         spec.silk_edge_quantile = 0.76
 
+    free_coupon = spec.width_mm <= 100.0 and spec.height_mm <= 100.0
+    if not free_coupon:
+        warnings.append(
+            f"board size {spec.width_mm:g}x{spec.height_mm:g}mm exceeds 100x100mm JLCPCB free coupon tier"
+        )
+
     bl = BacklightSpec(
         led_count=led_count,
         led_color=led_color,
@@ -153,6 +184,7 @@ def parse_natural_language_brief(brief: str) -> Tuple[BoardSpec, BacklightSpec, 
         "brief": brief,
         "parsed_board": asdict(spec),
         "parsed_backlight": asdict(bl),
-        "free_jlc_coupon_eligible": spec.width_mm <= 100.0 and spec.height_mm <= 100.0,
+        "free_jlc_coupon_eligible": free_coupon,
+        "warnings": warnings,
     }
     return spec, bl, meta

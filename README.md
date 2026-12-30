@@ -1,7 +1,10 @@
 # JLC-VibeStudio — AI 驱动沉金艺术电路板（PCB Art）× 原生 `.eprj3` 工程与 USB-C 背光硬件生成引擎
 
-> 参赛话题：`#嘉立创EDA AI生态热身赛`
+#嘉立创EDA AI生态热身赛
+
+> 参赛话题：#嘉立创EDA AI生态热身赛
 > 赛道：**AI Agent 赛道**（原生 `.eprj3`/`.epcb2` 导出 + `JLCEDA Pro 4.1.148` CLI 严格 0 错误校验 + 多模型兼容）
+> 目标验收表：[ACCEPTANCE_CHECKLIST.md](ACCEPTANCE_CHECKLIST.md) ｜ 多模型实测报告：[benchmarks/multi_model_eval.md](benchmarks/multi_model_eval.md)
 > 许可协议：MIT
 
 ## 项目亮点与核心价值
@@ -26,22 +29,72 @@
 
 ---
 
-## 快速开始与一键复现
+## 安装步骤与一键复现
+
+### 1. 环境安装
+
+- **运行环境**：Python 3.9+（macOS / Linux / Windows 均可）
+- **最小依赖**：仅需 `Pillow`（标准库之外零重型依赖；可选安装嘉立创 EDA 专业版 v4.1+ 用于本地严格 `.eprj3` Schema 校验）
 
 ```bash
-# 1. 运行完整自动化测试（若本机已安装嘉立创 EDA 专业版，自动执行严格 format validate 校验）
-python3 -m unittest discover -s tests -v
+git clone https://github.com/linchenglong/jlc-vibestudio.git
+cd jlc-vibestudio
+python3 -m pip install pillow
+```
 
-# 2. 一键重新生成并校验全部 3 个官方参赛案例（Gerber ZIP + .eprj3 + BOM/CPL + 3D 预览 + HTML 展台）
+### 2. 自动化测试与多模型评测
+
+```bash
+# 运行完整自动化单测与端到端集成测试（本机装有嘉立创 EDA 专业版时自动执行严格 format validate）
+python3 -m unittest discover -s tests -v
+# 预期结果：Ran 5 tests ... OK（含背光电流/热降额安全边界测试与 LCEDA-Pro 0 error / 0 warning 校验）
+
+# 运行 9 组跨模型确定性评测脚本（覆盖边界尺寸钳位、非法指令拦截、DFM 体检与 LCEDA-Pro 校验）
+python3 benchmarks/run_eval.py
+# 预期结果：9/9 PASS，并输出完整评测汇总（详见 benchmarks/multi_model_eval.md）
+```
+
+### 3. 三大可运行测试案例与预期结果
+
+```bash
+# 一键构建全部 3 个可运行案例（含 Gerber ZIP + 原生 .eprj3 + BOM/CPL + 3D 预览 + 交互展台页）
 python3 examples/run_all_cases.py
 
-# 3. 用你自己的图片和一句中文指令生成沉金艺术板
+# 也可逐个单独运行以下 3 个测试案例：
+
+# 案例 1：90×90mm 哑黑沉金星夜台灯板 + 6 颗暖白 USB-C 背光 LED
 python3 src/vibestudio_cli.py \
   --input examples/inputs/case1_starry_night.png \
   --brief "90x90mm 哑黑沉金星夜艺术台灯板，背面加 6 颗暖白 USB-C 5V 背光 LED" \
-  --out output_custom \
-  --name MyCustomBoard
+  --out output_case1 --name StarryNightLamp
+# 预期结果：输出 Gerber_StarryNightLamp.zip、StarryNightLamp.eprj3、BOM_JLCPCB.csv、CPL_PickAndPlace.csv、preview_3d_enig.png；
+# DFM=PASS，LCEDA-Pro format validate=0 errors / 0 warnings，LED 限流电阻=180Ω，总电流=68.7mA（≤500mA 安全线）。
+
+# 案例 2：50×50mm 赛博萌猫无源沉金徽章（0.20mm 精雕）
+python3 src/vibestudio_cli.py \
+  --input examples/inputs/case2_cyber_cat.png \
+  --brief "50x50mm 哑黑沉金赛博萌猫钥匙扣徽章，0.20mm 精细线条，无背光" \
+  --out output_case2 --name CyberCatBadge
+# 预期结果：输出 Gerber_CyberCatBadge.zip 与 CyberCatBadge.eprj3；DFM=PASS，LCEDA-Pro=0 errors，无源不生成 BOM 冗余项。
+
+# 案例 3：85×54mm 极客沉金名片 + 4 颗 USB-C 背光 LED
+python3 src/vibestudio_cli.py \
+  --input examples/inputs/case3_maker_card.png \
+  --brief "85x54mm 哑黑沉金极客名片，背面加 4 颗 USB-C 5V 背光 LED" \
+  --out output_case3 --name MakerNFCCard
+# 预期结果：输出 Gerber_MakerNFCCard.zip、MakerNFCCard.eprj3 与立创基础库 BOM/CPL；DFM=PASS，总电流=46.4mA。
 ```
+
+### 4. 异常处理与安全边界保护
+
+- **超限尺寸 / 超大 LED 电流自动钳位**：若自然语言指令要求超过 100×100mm（超出免费打样券尺寸）或背光电流超过 USB 2.0 500mA / 0603 电阻 50% 热降额上限，引擎自动触发安全告警并钳位至合规参数，拒绝产出烧板工程；
+- **缺失或损坏输入图片**：CLI 返回明确错误码与中文修复提示，不产生残缺半成品；
+- **本机未安装 LCEDA-Pro CLI**：自动降级为纯 Python 内部 DFM + Schema 结构检查并清晰提示「本地跳过 LCEDA-Pro 二进制校验」，确保无 EDA 客户端的 Linux/CI 环境同样可复现。
+
+### 5. 功能完成度与现有限制
+
+- **已完成**（逐项核验见 [ACCEPTANCE_CHECKLIST.md](ACCEPTANCE_CHECKLIST.md)）：`AC-01` 至 `AC-06` 全部达成，单测 `5/5`、多模型基准 `9/9` 全绿，实测生成的 `.eprj3` 可直接用嘉立创 EDA 专业版 v4.1.148 无错打开；
+- **现有限制**：当前版本专注于双层矩形/圆角艺术板与标准 5V USB-C 恒压限流背光回路，暂不支持四层阻抗控制高速布线、异形自由贝塞尔轮廓自动切割及板载 MCU 编程调光（列为下一阶段演进目标）。
 
 ---
 

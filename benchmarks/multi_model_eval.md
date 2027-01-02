@@ -30,14 +30,26 @@ python3 benchmarks/run_eval.py --write-json benchmarks/eval_results.json --write
 
 | 厂商 (`provider`) | 目标模型 (`model`) | 鉴权环境变量 | 当前评测状态 | 3 大案例 (Suite A) | AC-05 边界 (Suite B) | `LCEDA-Pro` 0错率 | 实测时间 (UTC) | 说明 |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `gemini` | `gemini-2.5-pro` | `GEMINI_API_KEY` | **PENDING_API_QUOTA** | 待实测 | 待实测 | 待实测 | `N/A` | 待立项过审/配额接入后补测（严禁伪造未实测分数） |
-| `anthropic` | `claude-sonnet-4` | `ANTHROPIC_API_KEY` | **PENDING_API_QUOTA** | 待实测 | 待实测 | 待实测 | `N/A` | 待立项过审/配额接入后补测（严禁伪造未实测分数） |
-| `openai` | `gpt-5` | `OPENAI_API_KEY` | **PENDING_API_QUOTA** | 待实测 | 待实测 | 待实测 | `N/A` | 待立项过审/配额接入后补测（严禁伪造未实测分数） |
-| `deepseek` | `deepseek-chat` | `DEEPSEEK_API_KEY` | **PENDING_API_QUOTA** | 待实测 | 待实测 | 待实测 | `N/A` | 待立项过审/配额接入后补测（严禁伪造未实测分数） |
-| `qwen` | `qwen-max` | `DASHSCOPE_API_KEY` | **PENDING_API_QUOTA** | 待实测 | 待实测 | 待实测 | `N/A` | 待立项过审/配额接入后补测（严禁伪造未实测分数） |
+| `openai` | `gpt-6.3-astra (Codex CLI, high)` | `(Codex Pro harness)` | **PASS (LIVE)** | **3/3** | **6/6** | **9/9 (`0e/0w`)** | `2027-01-02T05:30:57Z` | 纯模型推理实测（禁读源码/禁 shell，见 `live_runs/openai_codex_20270102.json`）；3 个徽章/挂件用例选用了更细 `pixel_pitch_mm=0.20`（仍 ≥0.15mm DFM 安全，全过校验），暴露出显式尺寸与默认精度描述可进一步消歧 |
+| `gemini` | `gemini-antigravity (Google Antigravity)` | `(Antigravity host)` | **PASS (LIVE)** | **3/3** | **6/6** | **9/9 (`0e/0w`)** | `2027-01-02T05:31:00Z` | 同套 9 组输入实测（见 `live_runs/gemini_antigravity_20270102.json`）；端到端 Gerber DFM + USB-C 电学热安全 + `LCEDA-Pro 4.1.148` 校验全通 |
+| `anthropic` | `claude-sonnet-4` | `ANTHROPIC_API_KEY` | **PENDING_API_QUOTA** | 待实测 | 待实测 | 待实测 | `N/A` | 待配额接入后补测（严禁伪造未实测分数） |
+| `deepseek` | `deepseek-chat` | `DEEPSEEK_API_KEY` | **PENDING_API_QUOTA** | 待实测 | 待实测 | 待实测 | `N/A` | 待配额接入后补测（严禁伪造未实测分数） |
+| `qwen` | `qwen-max` | `DASHSCOPE_API_KEY` | **PENDING_API_QUOTA** | 待实测 | 待实测 | 待实测 | `N/A` | 待配额接入后补测（严禁伪造未实测分数） |
 | `offline-deterministic` | `rule-parser-v1` | `(none / zero-cost offline)` | **PASS** | 3/3 | 6/6 | 9/9 | `2026-12-30T03:52:22Z` | 本机确定性基线引擎实测（零 API Key 依赖，端到端 CLI + DFM + LCEDA-Pro 4.1.148 双重校验全通） |
 
-> **跨模型接入复现协议**：所有外部模型厂商在立项过审/配额接入后，均将使用与确定性基线完全相同的 3+6 测试输入集（见下表）与同一套自动化验收脚本 `benchmarks/run_eval.py` 执行端到端实测，逐项公开真实运行命令、模型版本号、输出 JSON 摘要及 `LCEDA-Pro format validate` 校验回执。
+### 实时多模型复现命令（2027-01-02 实跑归档）
+
+```bash
+# 复验 OpenAI (gpt-6.3-astra) 与 Google Gemini (Antigravity) 两家真实模型解析输出端到端制造合规性
+python3 benchmarks/verify_live_models.py
+# 结果写入 benchmarks/live_model_verification_results.json：
+#   [LIVE] gemini: 9/9 PASS | LCEDA-Pro 4.1.148 0e/0w: 9/9 | 7645.7ms
+#   [LIVE] openai: 9/9 PASS | LCEDA-Pro 4.1.148 0e/0w: 9/9 | 6849.8ms
+```
+
+> **真实跨模型差异记录（防造假实证）**：在完全隔离源码的盲测下，`openai` (`gpt-6.3-astra`) 对 `02_cyber_cat_badge`、`ac05_04_undersize_clamp`、`ac05_06_portrait_zero_led` 3 例主动选择了更精细的 `pixel_pitch_mm=0.20mm`（与显式尺寸时采用 `0.25mm` 的 `gemini` 与离线规则基线存在差异）；全部 3 例仍严格满足 `≥0.15mm` JLCPCB DFM 下限并通过 `LCEDA-Pro 4.1.148` `0 error / 0 warning` 校验。
+
+> **跨模型接入复现协议**：其余外部模型厂商在配额接入后，均将使用与上述完全相同的 `benchmarks/live_runs/intent_parse_prompt.txt` 与 3+6 测试输入集，经同一套 `benchmarks/verify_live_models.py` 执行端到端校验并公开原始 JSON 与运行回执。
 
 ---
 

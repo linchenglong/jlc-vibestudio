@@ -1,0 +1,24 @@
+Convert each of the 9 briefs below into structured parameters following ONLY this schema & engineering specification:
+- width_mm (float): default 95.0; "名片/卡片/card" -> 85.0x54.0; "钥匙扣/挂件/徽章/keychain/badge" -> 50.0x50.0 with pixel_pitch_mm=0.20; explicit WxH overrides. Clamp strictly to [25.0, 200.0] and append warning if clamped.
+- height_mm (float): same rules as width_mm.
+- pixel_pitch_mm (float): default 0.25 (0.20 for keychain/badge/挂件/徽章 default size).
+- gold_quantile (float): default 0.62; if portrait/pet/cat/dog/精细/肖像/宠物/猫/狗 -> 0.66.
+- silk_edge_quantile (float): default 0.78; if portrait/pet/cat/dog/精细/肖像/宠物/猫/狗 -> 0.76.
+- led_count (int): explicit count clamped to [0, 16] (append warning if clamped); explicit opt-out ("不要背光", "0颗LED", "无源", "without led") -> 0; else if mentions 背光/发光/台灯/backlight/usb-c/led without number -> 6; else 0.
+- led_color (str): one of "Warm White", "Cool White", "Amber Gold" (default "Warm White").
+- free_jlc_coupon_eligible (bool): width_mm <= 100.0 and height_mm <= 100.0 (append warning if false).
+- warnings (list[str]): concise English warnings for any clamped field or exceeding 100x100mm coupon tier.
+
+Input 9 briefs:
+1. case_id="01_starry_night_lamp" | brief="90x90mm 哑黑沉金星夜艺术台灯板，背面加 6 颗暖白 USB-C 5V 背光 LED"
+2. case_id="02_cyber_cat_badge" | brief="把这只赛博宠物猫做成 50x50mm 精细哑黑沉金钥匙扣徽章"
+3. case_id="03_maker_nfc_card" | brief="85x54mm 硬件极客沉金名片，背面加 4 颗冷白 USB-C LED 氛围灯"
+4. case_id="ac05_01_card_revision" | brief="85x54mm 极客名片，4颗冷白LED"
+5. case_id="ac05_02_disable_backlight" | brief="90x90mm 哑黑沉金星夜台灯板，不要背光"
+6. case_id="ac05_03_oversize_overled_clamp" | brief="260x180mm 巨幅沉金装饰画，加 24 颗暖白 USB-C LED"
+7. case_id="ac05_04_undersize_clamp" | brief="10x12mm 迷你沉金吊坠徽章"
+8. case_id="ac05_05_english_amber_led" | brief="70x70mm matte black ENIG art coaster with 8 amber USB-C LEDs"
+9. case_id="ac05_06_portrait_zero_led" | brief="60x60mm 精细宠物肖像沉金挂件，0颗LED"
+
+Return ONLY a single valid JSON array of 9 objects, each with keys:
+case_id, width_mm, height_mm, pixel_pitch_mm, gold_quantile, silk_edge_quantile, led_count, led_color, free_jlc_coupon_eligible, warnings

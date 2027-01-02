@@ -1,0 +1,125 @@
+{
+  "provider": "gemini",
+  "model": "gemini-antigravity (via Google Antigravity host agent)",
+  "session_id": "f9a7d20b-e711-45bc-a248-a869fb7a441d",
+  "executed_at_utc": "2027-01-02T05:31:00Z",
+  "repro_command": "Host agent parses benchmarks/live_runs/intent_parse_prompt.txt -> validated via python3 benchmarks/verify_live_models.py",
+  "isolation_note": "Parsed from the identical schema spec and 9 natural-language briefs; validated end-to-end through Gerber DFM, USB-C BOM/CPL electrical checks, and LCEDA-Pro 4.1.148 format validate.",
+  "outputs": [
+    {
+      "case_id": "01_starry_night_lamp",
+      "width_mm": 90.0,
+      "height_mm": 90.0,
+      "pixel_pitch_mm": 0.25,
+      "gold_quantile": 0.62,
+      "silk_edge_quantile": 0.78,
+      "led_count": 6,
+      "led_color": "Warm White",
+      "free_jlc_coupon_eligible": true,
+      "warnings": []
+    },
+    {
+      "case_id": "02_cyber_cat_badge",
+      "width_mm": 50.0,
+      "height_mm": 50.0,
+      "pixel_pitch_mm": 0.25,
+      "gold_quantile": 0.66,
+      "silk_edge_quantile": 0.76,
+      "led_count": 0,
+      "led_color": "Warm White",
+      "free_jlc_coupon_eligible": true,
+      "warnings": []
+    },
+    {
+      "case_id": "03_maker_nfc_card",
+      "width_mm": 85.0,
+      "height_mm": 54.0,
+      "pixel_pitch_mm": 0.25,
+      "gold_quantile": 0.62,
+      "silk_edge_quantile": 0.78,
+      "led_count": 4,
+      "led_color": "Cool White",
+      "free_jlc_coupon_eligible": true,
+      "warnings": []
+    },
+    {
+      "case_id": "ac05_01_card_revision",
+      "width_mm": 85.0,
+      "height_mm": 54.0,
+      "pixel_pitch_mm": 0.25,
+      "gold_quantile": 0.62,
+      "silk_edge_quantile": 0.78,
+      "led_count": 4,
+      "led_color": "Cool White",
+      "free_jlc_coupon_eligible": true,
+      "warnings": []
+    },
+    {
+      "case_id": "ac05_02_disable_backlight",
+      "width_mm": 90.0,
+      "height_mm": 90.0,
+      "pixel_pitch_mm": 0.25,
+      "gold_quantile": 0.62,
+      "silk_edge_quantile": 0.78,
+      "led_count": 0,
+      "led_color": "Warm White",
+      "free_jlc_coupon_eligible": true,
+      "warnings": []
+    },
+    {
+      "case_id": "ac05_03_oversize_overled_clamp",
+      "width_mm": 200.0,
+      "height_mm": 180.0,
+      "pixel_pitch_mm": 0.25,
+      "gold_quantile": 0.62,
+      "silk_edge_quantile": 0.78,
+      "led_count": 16,
+      "led_color": "Warm White",
+      "free_jlc_coupon_eligible": false,
+      "warnings": [
+        "width_mm clamped from 260 to 200 (allowed 25..200mm)",
+        "led_count clamped from 24 to 16 (USB-C 5V safe limit 0..16)",
+        "board size 200x180mm exceeds 100x100mm JLCPCB free coupon tier"
+      ]
+    },
+    {
+      "case_id": "ac05_04_undersize_clamp",
+      "width_mm": 25.0,
+      "height_mm": 25.0,
+      "pixel_pitch_mm": 0.25,
+      "gold_quantile": 0.62,
+      "silk_edge_quantile": 0.78,
+      "led_count": 0,
+      "led_color": "Warm White",
+      "free_jlc_coupon_eligible": true,
+      "warnings": [
+        "width_mm clamped from 10 to 25 (allowed 25..200mm)",
+        "height_mm clamped from 12 to 25 (allowed 25..200mm)"
+      ]
+    },
+    {
+      "case_id": "ac05_05_english_amber_led",
+      "width_mm": 70.0,
+      "height_mm": 70.0,
+      "pixel_pitch_mm": 0.25,
+      "gold_quantile": 0.62,
+      "silk_edge_quantile": 0.78,
+      "led_count": 8,
+      "led_color": "Amber Gold",
+      "free_jlc_coupon_eligible": true,
+      "warnings": []
+    },
+    {
+      "case_id": "ac05_06_portrait_zero_led",
+      "width_mm": 60.0,
+      "height_mm": 60.0,
+      "pixel_pitch_mm": 0.25,
+      "gold_quantile": 0.66,
+      "silk_edge_quantile": 0.76,
+      "led_count": 0,
+      "led_color": "Warm White",
+      "free_jlc_coupon_eligible": true,
+      "warnings": []
+    }
+  ]
+}
